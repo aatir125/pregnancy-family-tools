@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Name Generator — Plus SSA Top Baby Names 2025 &amp; 2024</title>
+<meta name="description" content="Free baby name generator: filter by gender, origin, style and popularity. Includes the Social Security Administration's top baby names of 2025 (top 10) and 2024 (top 20).">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Baby Name Generator</h1>
+  <p class="lead">Generate baby name ideas by gender, origin, style and popularity — then check them against the official US popularity lists below.</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="any">Any</option>
+      <option value="girl">Girl</option>
+      <option value="boy">Boy</option>
+    </select>
+    <label for="origin">Origin</label>
+    <select id="origin">
+      <option value="any">Any origin</option>
+      <option value="English">English</option>
+      <option value="Hebrew">Hebrew</option>
+      <option value="Latin">Latin</option>
+      <option value="Greek">Greek</option>
+      <option value="Spanish">Spanish</option>
+      <option value="French">French</option>
+      <option value="Irish">Irish</option>
+      <option value="Germanic">Germanic</option>
+      <option value="Scandinavian">Scandinavian</option>
+      <option value="Nature">Nature / word name</option>
+    </select>
+    <label for="style">Style</label>
+    <select id="style">
+      <option value="any">Any style</option>
+      <option value="Classic">Classic</option>
+      <option value="Modern">Modern</option>
+      <option value="Biblical">Biblical</option>
+      <option value="Vintage">Vintage</option>
+      <option value="Nature">Nature-inspired</option>
+    </select>
+    <label for="pop">Popularity</label>
+    <select id="pop">
+      <option value="any">Any popularity</option>
+      <option value="top10">Top 10 (SSA 2025)</option>
+      <option value="top20">In the SSA top 20 (2024)</option>
+      <option value="less">Less common (outside the SSA top 20)</option>
+    </select>
+    <button id="genBtn" type="button">Generate names</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>Here are 5 ideas for you:</p>
+    <p class="big" id="namesOut" style="font-size:26px">—</p>
+    <p id="namesDetail" class="hint"></p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>The generator picks at random from a list of real baby names, each tagged with a gender, an origin, a style and a popularity tier. "Top 10" names are the Social Security Administration's top 10 of 2025; "In the top 20" adds the rest of the SSA top 20 of 2024; "Less common" names sit outside the SSA top 20. Every name's origin and meaning follows standard name dictionaries — for example, Liam is the Irish short form of William, and Olivia comes from the Latin word for olive tree.</p>
+
+  <h2>Worked example</h2>
+  <p>Choose <strong>Girl, Classic, Top 10</strong> and the generator draws from the SSA's most popular girls' names of 2025 — names like <strong>Olivia</strong> (13,544 babies), <strong>Charlotte</strong> (13,400) and <strong>Emma</strong> (12,754). Choose <strong>Boy, Less common, Nature-inspired</strong> instead and you get names like <strong>Rowan</strong> (a tree name, Irish/Gaelic) or <strong>Jasper</strong> (a gemstone name, Persian origin) — familiar, but outside the national top 20.</p>
+
+  <h2>Most popular baby names of 2025 — SSA top 10</h2>
+  <p>Source: US Social Security Administration, "Olivia and Liam Top America's Most Popular Baby Names for the Seventh Straight Year", press release 8 May 2026 (data for babies born in 2025). Counts are the number of babies given each name in the US in 2025; each spelling counts separately.</p>
+  <table>
+    <thead><tr><th>Rank</th><th>Girls</th><th class="num">Babies</th><th>Rank</th><th>Boys</th><th class="num">Babies</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Olivia</td><td class="num">13,544</td><td>1</td><td>Liam</td><td class="num">20,818</td></tr>
+      <tr><td>2</td><td>Charlotte</td><td class="num">13,400</td><td>2</td><td>Noah</td><td class="num">20,358</td></tr>
+      <tr><td>3</td><td>Emma</td><td class="num">12,754</td><td>3</td><td>Oliver</td><td class="num">14,939</td></tr>
+      <tr><td>4</td><td>Amelia</td><td class="num">12,699</td><td>4</td><td>Theodore</td><td class="num">13,355</td></tr>
+      <tr><td>5</td><td>Sophia</td><td class="num">12,561</td><td>5</td><td>Henry</td><td class="num">12,020</td></tr>
+      <tr><td>6</td><td>Mia</td><td class="num">11,078</td><td>6</td><td>James</td><td class="num">11,945</td></tr>
+      <tr><td>7</td><td>Isabella</td><td class="num">10,666</td><td>7</td><td>Elijah</td><td class="num">11,111</td></tr>
+      <tr><td>8</td><td>Evelyn</td><td class="num">9,123</td><td>8</td><td>Mateo</td><td class="num">11,045</td></tr>
+      <tr><td>9</td><td>Sofia</td><td class="num">8,252</td><td>9</td><td>William</td><td class="num">10,545</td></tr>
+      <tr><td>10</td><td>Eliana</td><td class="num">8,191</td><td>10</td><td>Lucas</td><td class="num">10,219</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Changes from 2024: Charlotte rose to No. 2 for girls, and Eliana entered the girls' top 10 for the first time, replacing Ava. Olivia and Liam have now topped the lists for 7 straight years.</p>
+
+  <h2>SSA top 20 of 2024 — ranks 11–20</h2>
+  <p>Source: US Social Security Administration, "Olivia and Liam Remain Most Popular Baby Names for 2024", 9 May 2025. The full 2025 list beyond the top 10 had not been published by the SSA at the time this page was written, so ranks 11–20 below are the latest fully published top-20 list (2024).</p>
+  <table>
+    <thead><tr><th>Rank</th><th>Girls</th><th>Rank</th><th>Boys</th></tr></thead>
+    <tbody>
+      <tr><td>11</td><td>Camila</td><td>11</td><td>Benjamin</td></tr>
+      <tr><td>12</td><td>Harper</td><td>12</td><td>Levi</td></tr>
+      <tr><td>13</td><td>Luna</td><td>13</td><td>Ezra</td></tr>
+      <tr><td>14</td><td>Eleanor</td><td>14</td><td>Sebastian</td></tr>
+      <tr><td>15</td><td>Violet</td><td>15</td><td>Jack</td></tr>
+      <tr><td>16</td><td>Aurora</td><td>16</td><td>Daniel</td></tr>
+      <tr><td>17</td><td>Elizabeth</td><td>17</td><td>Samuel</td></tr>
+      <tr><td>18</td><td>Eliana</td><td>18</td><td>Michael</td></tr>
+      <tr><td>19</td><td>Hazel</td><td>19</td><td>Ethan</td></tr>
+      <tr><td>20</td><td>Chloe</td><td>20</td><td>Asher</td></tr>
+    </tbody>
+  </table>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Where do the popularity rankings come from?</h3>
+    <p>The US Social Security Administration publishes the 1,000 most popular baby names each year, based on first names on Social Security card applications for babies born in the US. It is the official national count, and each spelling counts as a separate name.</p>
+    <h3>Does a top-10 name mean my child will share it with classmates?</h3>
+    <p>Not necessarily. In 2025 the No. 1 girls' name, Olivia, was given to 13,544 babies — under 1% of girls born that year. Even the top names are far less common than they were a century ago, when the No. 1 name could account for 5% or more of births.</p>
+    <h3>What does "origin" mean for a name?</h3>
+    <p>The language or culture the name comes from — for example, Mateo is the Spanish form of Matthew, and Freya is a Scandinavian goddess name. Origins are approximate: many names have travelled through several languages over centuries.</p>
+    <h3>How do I pick between a popular name and a rare one?</h3>
+    <p>There is no right answer. Popular names are familiar and easy to spell; less common names stand out but may need spelling out. A useful middle ground is a name ranked 50–200 nationally — familiar, but rarely duplicated in a classroom.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script>
+(function () {
+  // name, gender, origin, style, tier: top10 = SSA 2025 top 10; top20 = SSA 2024 top 20; less = outside SSA top 20
+  var NAMES = [
+    { n: 'Olivia', g: 'girl', o: 'Latin', s: 'Classic', t: 'top10' },
+    { n: 'Charlotte', g: 'girl', o: 'French', s: 'Classic', t: 'top10' },
+    { n: 'Emma', g: 'girl', o: 'Germanic', s: 'Classic', t: 'top10' },
+    { n: 'Amelia', g: 'girl', o: 'Germanic', s: 'Classic', t: 'top10' },
+    { n: 'Sophia', g: 'girl', o: 'Greek', s: 'Classic', t: 'top10' },
+    { n: 'Mia', g: 'girl', o: 'Latin', s: 'Modern', t: 'top10' },
+    { n: 'Isabella', g: 'girl', o: 'Hebrew', s: 'Classic', t: 'top10' },
+    { n: 'Evelyn', g: 'girl', o: 'English', s: 'Vintage', t: 'top10' },
+    { n: 'Sofia', g: 'girl', o: 'Greek', s: 'Classic', t: 'top10' },
+    { n: 'Eliana', g: 'girl', o: 'Hebrew', s: 'Modern', t: 'top10' },
+    { n: 'Camila', g: 'girl', o: 'Latin', s: 'Modern', t: 'top20' },
+    { n: 'Harper', g: 'girl', o: 'English', s: 'Modern', t: 'top20' },
+    { n: 'Luna', g: 'girl', o: 'Latin', s: 'Nature', t: 'top20' },
+    { n: 'Eleanor', g: 'girl', o: 'French', s: 'Vintage', t: 'top20' },
+    { n: 'Violet', g: 'girl', o: 'Latin', s: 'Nature', t: 'top20' },
+    { n: 'Aurora', g: 'girl', o: 'Latin', s: 'Nature', t: 'top20' },
+    { n: 'Elizabeth', g: 'girl', o: 'Hebrew', s: 'Classic', t: 'top20' },
+    { n: 'Hazel', g: 'girl', o: 'English', s: 'Nature', t: 'top20' },
+    { n: 'Chloe', g: 'girl', o: 'Greek', s: 'Classic', t: 'top20' },
+    { n: 'Ava', g: 'girl', o: 'Latin', s: 'Classic', t: 'top20' },
+    { n: 'Wren', g: 'girl', o: 'Nature', s: 'Nature', t: 'less' },
+    { n: 'Juniper', g: 'girl', o: 'Nature', s: 'Nature', t: 'less' },
+    { n: 'Cleo', g: 'girl', o: 'Greek', s: 'Vintage', t: 'less' },
+    { n: 'Margot', g: 'girl', o: 'French', s: 'Vintage', t: 'less' },
+    { n: 'Tessa', g: 'girl', o: 'Greek', s: 'Modern', t: 'less' },
+    { n: 'Sloane', g: 'girl', o: 'Irish', s: 'Modern', t: 'less' },
+    { n: 'Freya', g: 'girl', o: 'Scandinavian', s: 'Vintage', t: 'less' },
+    { n: 'Maisie', g: 'girl', o: 'Scandinavian', s: 'Vintage', t: 'less' },
+    { n: 'Opal', g: 'girl', o: 'Nature', s: 'Vintage', t: 'less' },
+    { n: 'June', g: 'girl', o: 'Latin', s: 'Vintage', t: 'less' },
+    { n: 'Liam', g: 'boy', o: 'Irish', s: 'Classic', t: 'top10' },
+    { n: 'Noah', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top10' },
+    { n: 'Oliver', g: 'boy', o: 'Latin', s: 'Classic', t: 'top10' },
+    { n: 'Theodore', g: 'boy', o: 'Greek', s: 'Vintage', t: 'top10' },
+    { n: 'Henry', g: 'boy', o: 'Germanic', s: 'Classic', t: 'top10' },
+    { n: 'James', g: 'boy', o: 'Hebrew', s: 'Classic', t: 'top10' },
+    { n: 'Elijah', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top10' },
+    { n: 'Mateo', g: 'boy', o: 'Spanish', s: 'Modern', t: 'top10' },
+    { n: 'William', g: 'boy', o: 'Germanic', s: 'Classic', t: 'top10' },
+    { n: 'Lucas', g: 'boy', o: 'Latin', s: 'Classic', t: 'top10' },
+    { n: 'Benjamin', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Levi', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Ezra', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Sebastian', g: 'boy', o: 'Greek', s: 'Classic', t: 'top20' },
+    { n: 'Jack', g: 'boy', o: 'English', s: 'Classic', t: 'top20' },
+    { n: 'Daniel', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Samuel', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Michael', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Ethan', g: 'boy', o: 'Hebrew', s: 'Classic', t: 'top20' },
+    { n: 'Asher', g: 'boy', o: 'Hebrew', s: 'Biblical', t: 'top20' },
+    { n: 'Felix', g: 'boy', o: 'Latin', s: 'Vintage', t: 'less' },
+    { n: 'Hugo', g: 'boy', o: 'Germanic', s: 'Vintage', t: 'less' },
+    { n: 'Miles', g: 'boy', o: 'Latin', s: 'Classic', t: 'less' },
+    { n: 'Silas', g: 'boy', o: 'Latin', s: 'Vintage', t: 'less' },
+    { n: 'August', g: 'boy', o: 'Latin', s: 'Vintage', t: 'less' },
+    { n: 'Beckett', g: 'boy', o: 'English', s: 'Modern', t: 'less' },
+    { n: 'Callum', g: 'boy', o: 'Scandinavian', s: 'Modern', t: 'less' },
+    { n: 'Emmett', g: 'boy', o: 'Germanic', s: 'Vintage', t: 'less' },
+    { n: 'Jasper', g: 'boy', o: 'Nature', s: 'Nature', t: 'less' },
+    { n: 'Rowan', g: 'boy', o: 'Irish', s: 'Nature', t: 'less' }
+  ];
+  function pick(arr, n) {
+    var copy = arr.slice(), out = [];
+    while (copy.length && out.length < n) {
+      out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    }
+    return out;
+  }
+  document.getElementById('genBtn').addEventListener('click', function () {
+    var gender = document.getElementById('gender').value;
+    var origin = document.getElementById('origin').value;
+    var style = document.getElementById('style').value;
+    var pop = document.getElementById('pop').value;
+    var pool = NAMES.filter(function (x) {
+      if (gender !== 'any' && x.g !== gender) return false;
+      if (origin !== 'any' && x.o !== origin) return false;
+      if (style !== 'any' && x.s !== style) return false;
+      if (pop === 'top10' && x.t !== 'top10') return false;
+      if (pop === 'top20' && x.t !== 'top10' && x.t !== 'top20') return false;
+      if (pop === 'less' && x.t !== 'less') return false;
+      return true;
+    });
+    var out = document.getElementById('namesOut');
+    var detail = document.getElementById('namesDetail');
+    if (!pool.length) {
+      out.textContent = 'No names match that combination — try loosening a filter.';
+      detail.textContent = '';
+    } else {
+      var chosen = pick(pool, 5);
+      out.textContent = chosen.map(function (x) { return x.n; }).join('  ·  ');
+      detail.textContent = chosen.map(function (x) {
+        return x.n + ' (' + x.o + ', ' + x.s.toLowerCase() + ')';
+      }).join('; ') + '.';
+    }
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregnancy Week Tracker — Weeks, Trimester &amp; Baby Size</title>
+<meta name="description" content="Free pregnancy week tracker: enter your last period or due date to see how many weeks pregnant you are, your trimester, and your baby's size this week compared with a fruit or vegetable.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Pregnancy Week Tracker</h1>
+  <p class="lead">How far along are you — and how big is your baby this week?</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="method">Calculate from…</label>
+    <select id="method">
+      <option value="lmp">First day of my last period (LMP)</option>
+      <option value="due">My due date</option>
+    </select>
+    <label for="date">Date</label>
+    <input type="date" id="date" value="2026-01-01">
+    <button id="calcBtn" type="button">Show my week</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>You are</p>
+    <p class="big" id="weeksLine">—</p>
+    <p id="trimLine"></p>
+    <p id="dueLine"></p>
+    <p id="sizeLine"></p>
+    <p class="hint">Size comparisons are approximate averages — every baby grows at their own pace, and different guides use slightly different comparisons.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Pregnancy is counted in completed weeks from the first day of your last menstrual period. If you enter a due date instead, the calculator works backwards 280 days to find the equivalent LMP, then counts forward to today.</p>
+  <div class="formula">
+    Weeks pregnant = completed weeks from LMP to today<br>
+    1st trimester: weeks 0–13 · 2nd trimester: weeks 14–27 · 3rd trimester: week 28 to birth
+  </div>
+  <p>Baby sizes below use the standard fruit and vegetable comparisons published by pregnancy guides such as BabyCenter and What to Expect. Lengths are approximate crown-to-heel averages at milestone weeks.</p>
+
+  <h2>Worked example</h2>
+  <p>Suppose your last period started on <strong>1 January 2026</strong> and today is <strong>1 April 2026</strong> — 90 days later, which is 12 completed weeks and 6 days. You would be in your <strong>1st trimester</strong> (weeks 0–13), your due date would be <strong>8 October 2026</strong>, and your baby would be about the size of a <strong>plum</strong>, roughly 2.1 inches long.</p>
+
+  <h2>Baby size by week</h2>
+  <table id="sizeTable">
+    <thead><tr><th>Week</th><th>About the size of</th><th class="num">Approx. length</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Why does pregnancy start 2 weeks before conception?</h3>
+    <p>Doctors count from the last period because that date is known, while the exact conception date usually is not. Ovulation and conception typically happen about 2 weeks after the last period starts, so the first 2 "weeks pregnant" are really the weeks before conception.</p>
+    <h3>What week am I in — 12 weeks, or week 13?</h3>
+    <p>If 12 full weeks have passed since your last period, you are 12 weeks pregnant and in your 13th week. This tracker reports completed weeks, the standard way clinicians count.</p>
+    <h3>How accurate are the fruit size comparisons?</h3>
+    <p>They are rough averages for a typical baby at that week, and babies vary. Two healthy babies at the same week can differ noticeably in size. Ultrasound measurements from your clinician are the reliable check.</p>
+    <h3>When do trimesters change?</h3>
+    <p>The 1st trimester ends after week 13, the 2nd after week 27, and the 3rd runs from week 28 until birth. Some guides split them slightly differently, but weeks 0–13, 14–27 and 28+ are the most widely used boundaries.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script src="tools.js"></script>
+<script>
+(function () {
+  var T = window.PregTools;
+  // Fill the week-by-week size table from the shared data.
+  var tbody = document.querySelector('#sizeTable tbody');
+  for (var w = 4; w <= 40; w++) {
+    var s = T.babySize(w);
+    var tr = document.createElement('tr');
+    var tdW = document.createElement('td'); tdW.textContent = 'Week ' + w;
+    var tdS = document.createElement('td'); tdS.textContent = 'a ' + s.size;
+    var tdL = document.createElement('td'); tdL.className = 'num';
+    tdL.textContent = s.lengthIn ? ('~' + s.lengthIn + ' in') : '—';
+    tr.appendChild(tdW); tr.appendChild(tdS); tr.appendChild(tdL);
+    tbody.appendChild(tr);
+  }
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var method = document.getElementById('method').value;
+    var d = T.parseDate(document.getElementById('date').value);
+    if (!d) { alert('Please enter a valid date.'); return; }
+    var lmp = method === 'lmp' ? d : T.addDays(d, -280);
+    var due = T.dueDateFromLMP(lmp);
+    var today = new Date();
+    var todayUtc = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0));
+    var weeks = T.weeksPregnant(lmp, todayUtc);
+    if (weeks === null) {
+      alert('That date is in the future — please check it and try again.');
+      return;
+    }
+    var days = T.diffDays(lmp, todayUtc) % 7;
+    document.getElementById('weeksLine').innerHTML =
+      weeks + ' weeks <small>and ' + days + ' days pregnant</small>';
+    var tr = T.trimester(weeks);
+    document.getElementById('trimLine').textContent =
+      'Trimester: ' + (tr === 1 ? '1st' : tr === 2 ? '2nd' : '3rd') +
+      ' trimester' + (weeks > 42 ? ' — past 42 weeks, please check the date entered.' : '.');
+    document.getElementById('dueLine').textContent =
+      'Estimated due date: ' + T.formatDate(due) + '.';
+    var sizeLine = document.getElementById('sizeLine');
+    if (weeks >= 4 && weeks <= 40) {
+      var s = T.babySize(weeks);
+      sizeLine.textContent = 'Your baby is about the size of a ' + s.size +
+        (s.lengthIn ? ' (about ' + s.lengthIn + ' inches long).' : '.');
+    } else if (weeks < 4) {
+      sizeLine.textContent = 'Too early for a size comparison — your baby is smaller than a poppy seed at this stage.';
+    } else {
+      sizeLine.textContent = 'Your baby is about the size of a small pumpkin (full term).';
+    }
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

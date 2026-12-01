@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovulation Calculator — Fertile Window &amp; Calendar</title>
+<meta name="description" content="Free ovulation calculator: find your ovulation day and fertile window from your last period and average cycle length, with a fertile-window calendar for the next 3 cycles.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Ovulation Calculator</h1>
+  <p class="lead">Find your ovulation day and your fertile window — the days each cycle when pregnancy is most likely.</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="lmp">First day of your last period (LMP)</label>
+    <input type="date" id="lmp" value="2026-01-01">
+    <label for="cycle">Average cycle length (days)</label>
+    <input type="number" id="cycle" min="21" max="35" value="28">
+    <p class="hint">A cycle is counted from the first day of one period to the first day of the next. Most cycles are 21–35 days; 28 days is the average.</p>
+    <button id="calcBtn" type="button">Calculate ovulation</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>Your next ovulation day is</p>
+    <p class="big" id="ovDay">—</p>
+    <p id="fertileLine"></p>
+    <h3 style="margin-top:18px">Fertile-window calendar — next 3 cycles</h3>
+    <table id="calTable">
+      <thead><tr><th>Cycle</th><th>Period starts</th><th>Fertile window</th><th>Ovulation</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">The fertile window is the 5 days before ovulation through 1 day after it.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Ovulation usually happens 14 days before your next period starts — not 14 days after your last one. So the calculator counts backwards from your next expected period:</p>
+  <div class="formula">
+    Ovulation day = LMP + cycle length − 14 days<br>
+    Fertile window = ovulation − 5 days through ovulation + 1 day
+  </div>
+  <p>The window is 7 days long because sperm can survive in the body for up to 5 days, while the released egg lives for about 24 hours. The most fertile days are the 2–3 days before ovulation and ovulation day itself.</p>
+
+  <h2>Worked example</h2>
+  <p>Suppose your last period started on <strong>1 January 2026</strong> and your average cycle is <strong>28 days</strong>. Ovulation day = 1 January + 28 − 14 = <strong>15 January 2026</strong>. The fertile window runs from 5 days before (10 January) through 1 day after (16 January): <strong>10–16 January 2026</strong>. Your next period would be expected around 29 January 2026, and the cycle after that would ovulate around 12 February 2026.</p>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Can I use this to avoid pregnancy?</h3>
+    <p>No. This is an estimate, not a contraceptive method. Ovulation can shift from cycle to cycle, sperm can survive up to 5 days, and cycles are often irregular. Do not rely on calendar calculations to prevent pregnancy — talk to a clinician about reliable contraception.</p>
+    <h3>Why is ovulation counted as 14 days before the next period?</h3>
+    <p>The phase after ovulation (the luteal phase) is fairly constant at about 14 days, while the phase before ovulation varies a lot. Counting back 14 days from the next expected period is therefore more reliable than counting forward 14 days from the last period.</p>
+    <h3>What if my cycle is 32 days, not 28?</h3>
+    <p>Then ovulation comes later: LMP + 32 − 14 = day 18 of your cycle. Enter your own average cycle length above — the calculator adjusts the ovulation day and fertile window for any cycle from 21 to 35 days.</p>
+    <h3>How long is the fertile window, really?</h3>
+    <p>The commonly used window is 6–7 days: the 5 days before ovulation plus ovulation day (and 1 day after, in this calculator, to cover the egg's ~24-hour life). Pregnancy is most likely from sex in the 2–3 days before ovulation.</p>
+    <h3>What if my cycles are irregular?</h3>
+    <p>Calendar math is much less reliable with irregular cycles. Ovulation predictor kits (which detect the LH surge), basal body temperature tracking, or cervical mucus tracking give better timing — and a clinician can help if cycles are very irregular.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script src="tools.js"></script>
+<script>
+(function () {
+  var T = window.PregTools;
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var lmp = T.parseDate(document.getElementById('lmp').value);
+    var cycle = parseInt(document.getElementById('cycle').value, 10);
+    if (!lmp) { alert('Please enter a valid last period date.'); return; }
+    if (isNaN(cycle) || cycle < 21 || cycle > 35) {
+      alert('Please enter a cycle length between 21 and 35 days.'); return;
+    }
+    var w = T.fertileWindow(lmp, cycle);
+    document.getElementById('ovDay').textContent = T.formatDate(w.ovulation);
+    document.getElementById('fertileLine').textContent =
+      'Fertile window: ' + T.formatDate(w.start) + ' to ' + T.formatDate(w.end) +
+      ' (5 days before ovulation through 1 day after).';
+    var cal = T.fertileCalendar(lmp, cycle, 3);
+    var tbody = document.querySelector('#calTable tbody');
+    tbody.innerHTML = '';
+    cal.forEach(function (c) {
+      var tr = document.createElement('tr');
+      var cells = [
+        'Cycle ' + c.cycle,
+        T.formatDate(c.lmp),
+        T.formatDate(c.start) + ' – ' + T.formatDate(c.end),
+        T.formatDate(c.ovulation)
+      ];
+      cells.forEach(function (text) {
+        var td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

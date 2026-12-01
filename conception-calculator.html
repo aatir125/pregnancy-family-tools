@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conception Calculator — Estimate Your Conception Date</title>
+<meta name="description" content="Free conception calculator: enter a due date or a baby's birth date to estimate the most likely conception date and window.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Conception Calculator</h1>
+  <p class="lead">Work backwards from a due date — or from a baby's actual birth date — to estimate when conception most likely happened.</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="method">Calculate from…</label>
+    <select id="method">
+      <option value="due">Estimated due date</option>
+      <option value="birth">Baby's actual birth date</option>
+    </select>
+    <label for="date">Date</label>
+    <input type="date" id="date" value="2026-10-08">
+    <button id="calcBtn" type="button">Estimate conception date</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>Most likely conception date</p>
+    <p class="big" id="concDate">—</p>
+    <p id="windowLine"></p>
+    <p id="lmpLine"></p>
+    <p class="hint">The window is ±3 days around the most likely date, to allow for sperm surviving up to 5 days and for ovulation timing varying a little from cycle to cycle.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Conception usually happens about 2 weeks after the first day of the last period, and a full-term pregnancy lasts 266 days (38 weeks) from conception. So the calculator subtracts 266 days from the due date — and shows a window of a few days either side, because the exact day of ovulation and fertilisation cannot be pinned down from dates alone.</p>
+  <div class="formula">
+    Most likely conception date = due date − 266 days<br>
+    Conception window = that date ± 3 days<br>
+    Last period ≈ conception date − 14 days
+  </div>
+  <p>If you enter a birth date instead of a due date, the same math applies, but remember that only about 1 in 20 babies is born exactly on the due date — so a conception estimate from a birth date is rougher, especially if the baby arrived early or late.</p>
+
+  <h2>Worked example</h2>
+  <p>Suppose the estimated due date is <strong>8 October 2026</strong>. Subtract 266 days: 8 October minus 266 days lands on <strong>15 January 2026</strong> — the most likely conception date, with a window of <strong>12–18 January 2026</strong>. The last period would have started about 14 days earlier, around <strong>1 January 2026</strong>, which is exactly the LMP that gives a due date of 8 October 2026 (1 January + 280 days).</p>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Can this tell me the exact day I conceived?</h3>
+    <p>No — no date calculator can. Sperm can survive up to 5 days, ovulation day varies, and fertilisation happens hours after ovulation. The result is a most-likely date with a window of a few days, not an exact day.</p>
+    <h3>Why 266 days and not 280?</h3>
+    <p>280 days counts from the last period, which is about 14 days before conception. From conception itself, a full-term pregnancy is about 266 days (38 weeks). Both numbers describe the same pregnancy.</p>
+    <h3>Is a birth date or a due date better to start from?</h3>
+    <p>A due date set by an early ultrasound is usually the best starting point. A birth date works too, but if the baby was born early or late, the conception estimate shifts by the same amount — a baby born 2 weeks early was conceived about 2 weeks earlier than the due-date math suggests.</p>
+    <h3>Does IVF change the calculation?</h3>
+    <p>Yes — with IVF the fertilisation date is known exactly, so there is no need to estimate it. Use the transfer date instead: a day-5 transfer plus 261 days gives the due date (see the <a href="due-date-calculator.html">due date calculator</a>).</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script src="tools.js"></script>
+<script>
+(function () {
+  var T = window.PregTools;
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var d = T.parseDate(document.getElementById('date').value);
+    if (!d) { alert('Please enter a valid date.'); return; }
+    var w = T.conceptionWindow(d);
+    document.getElementById('concDate').textContent = T.formatDate(w.likely);
+    document.getElementById('windowLine').textContent =
+      'Conception window: ' + T.formatDate(w.earliest) + ' to ' + T.formatDate(w.latest) + '.';
+    document.getElementById('lmpLine').textContent =
+      'The last period would have started around ' + T.formatDate(T.addDays(w.likely, -14)) + '.';
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

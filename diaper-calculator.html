@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diaper Calculator — How Many Diapers &amp; What They Cost</title>
+<meta name="description" content="Free diaper calculator: estimate how many diapers your baby will use from birth to age 3 and what they will cost, at the price you pay per diaper.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Diaper Calculator</h1>
+  <p class="lead">How many diapers will your baby use — and what will they cost?</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="months">How long to plan for</label>
+    <select id="months">
+      <option value="12">First year (birth to 12 months)</option>
+      <option value="24">First 2 years</option>
+      <option value="36" selected>Birth to age 3 (potty training)</option>
+      <option value="6">First 6 months</option>
+      <option value="3">First 3 months</option>
+    </select>
+    <label for="price">Price per diaper ($)</label>
+    <input type="number" id="price" min="0.05" max="2" step="0.01" value="0.25">
+    <p class="hint">Check your usual pack: divide the pack price by the number of diapers in it. US store-brand diapers often work out to about $0.15–$0.25 each; name brands about $0.25–$0.45.</p>
+    <button id="calcBtn" type="button">Calculate diapers &amp; cost</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>Estimated total</p>
+    <p class="big" id="totalLine">—</p>
+    <p id="costLine"></p>
+    <table id="breakTable">
+      <thead><tr><th>Age</th><th class="num">Diapers / day</th><th class="num">Diapers</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Totals use the averages in the table below. Real babies vary — some days need far more changes than others.</p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>The calculator adds up diapers stage by stage, using typical average changes per day for each age. Younger babies go through more diapers; as babies get older and eat more solid food, changes become less frequent.</p>
+  <div class="formula">
+    Total diapers = days in each age stage × average diapers per day for that stage<br>
+    Total cost = total diapers × price per diaper
+  </div>
+  <h3>Averages used (diapers per day)</h3>
+  <table>
+    <thead><tr><th>Age</th><th>Typical range</th><th class="num">Average used</th></tr></thead>
+    <tbody>
+      <tr><td>Newborn (0–1 month)</td><td>10–12 / day</td><td class="num">11</td></tr>
+      <tr><td>1–3 months</td><td>8–10 / day</td><td class="num">9</td></tr>
+      <tr><td>3–6 months</td><td>6–8 / day</td><td class="num">7</td></tr>
+      <tr><td>6–12 months</td><td>5–7 / day</td><td class="num">6</td></tr>
+      <tr><td>12–24 months</td><td>4–6 / day</td><td class="num">5</td></tr>
+      <tr><td>2–3 years</td><td>3–5 / day</td><td class="num">4</td></tr>
+    </tbody>
+  </table>
+  <p>These are the averages commonly cited by diaper makers (Pampers, Huggies) and parenting guides such as BabyCenter. A month is counted as 30.44 days (365.25 ÷ 12), so a 12-month total covers 365 days.</p>
+
+  <h2>Worked example</h2>
+  <p>For the <strong>first year at $0.25 per diaper</strong>: newborn month 30 days × 11 = 330; months 1–3, 60 days × 9 = 540; months 3–6, 90 days × 7 = 630; months 6–12, 180 days × 6 = 1,080 — that is 2,580 diapers in 360 days, plus 5 more days at the 12–18-month rate (5 × 5 = 25), for a total of <strong>2,605 diapers</strong>. At $0.25 each, that costs <strong>$651.25</strong> for the first year.</p>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>How many diapers does a newborn use per day?</h3>
+    <p>Typically 10–12 per day in the first month — newborns feed often and have frequent wet and dirty diapers. This calculator uses 11 per day for the newborn stage.</p>
+    <h3>How many diapers will I need in total?</h3>
+    <p>At the averages used here, about 2,605 in the first year, about 4,424 by age 2, and about 5,840 by age 3 (at $0.25 each, that is roughly $651, $1,106 and $1,460). Most US guides quote a similar ballpark of 5,000–8,000 diapers before potty training.</p>
+    <h3>Are cloth diapers cheaper?</h3>
+    <p>Often yes over the full period: a cloth stash costs roughly $300–$600 up front plus washing, versus roughly $1,500 in disposables to age 3 at $0.25 each — but washing costs time, water and energy, so the saving depends on how you wash them.</p>
+    <h3>When do babies stop needing diapers?</h3>
+    <p>Most US children potty train between 2 and 3 years old, with many ready around 2½. This calculator plans to age 3; if your child trains earlier, your total will be lower.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script src="tools.js"></script>
+<script>
+(function () {
+  var T = window.PregTools;
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var months = parseInt(document.getElementById('months').value, 10);
+    var price = parseFloat(document.getElementById('price').value);
+    if (isNaN(price) || price <= 0) { alert('Please enter a price per diaper above $0.'); return; }
+    var r = T.diaperEstimate(months, price);
+    document.getElementById('totalLine').textContent =
+      r.totalDiapers.toLocaleString('en-US') + ' diapers';
+    document.getElementById('costLine').textContent =
+      'Estimated cost: $' + r.cost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+      ' at $' + price.toFixed(2) + ' per diaper, over ' + r.days + ' days (' + months + ' months).';
+    var tbody = document.querySelector('#breakTable tbody');
+    tbody.innerHTML = '';
+    r.breakdown.forEach(function (b) {
+      var tr = document.createElement('tr');
+      var tdL = document.createElement('td'); tdL.textContent = b.label;
+      var tdP = document.createElement('td'); tdP.className = 'num'; tdP.textContent = b.perDay + ' / day';
+      var tdC = document.createElement('td'); tdC.className = 'num'; tdC.textContent = b.count.toLocaleString('en-US');
+      tr.appendChild(tdL); tr.appendChild(tdP); tr.appendChild(tdC);
+      tbody.appendChild(tr);
+    });
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

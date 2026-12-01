@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Due Date Calculator — From LMP, Conception or IVF Transfer</title>
+<meta name="description" content="Free due date calculator: estimate your baby's due date from your last menstrual period (280 days), conception date (266 days) or day-5 IVF embryo transfer (261 days). Shows your current week and trimester.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Pregnancy &amp; Family Tools</a>
+  <span>Simple, free tools — no sign-up needed</span>
+</header>
+<main>
+  <nav class="tools"><a href="index.html">← All tools</a></nav>
+  <h1>Due Date Calculator</h1>
+  <p class="lead">Find your estimated due date from your last period, your conception date, or your IVF embryo transfer date.</p>
+  <div class="disclaimer">Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</div>
+
+  <div class="card">
+    <label for="method">I know my…</label>
+    <select id="method">
+      <option value="lmp">First day of my last menstrual period (LMP)</option>
+      <option value="conception">Conception date</option>
+      <option value="ivf">Day-5 IVF embryo transfer date</option>
+    </select>
+    <label for="date">Date</label>
+    <input type="date" id="date" value="2026-01-01">
+    <p class="hint">Pick the first day of your last period — not the day it ended.</p>
+    <button id="calcBtn" type="button">Calculate due date</button>
+  </div>
+
+  <div class="result" id="result">
+    <p>Your estimated due date is</p>
+    <p class="big" id="dueDate">—</p>
+    <p id="weekLine"></p>
+    <p id="trimLine"></p>
+    <p class="hint" id="methodNote"></p>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Pregnancy is counted as 40 weeks from the first day of your last menstrual period, because ovulation and conception usually happen about 2 weeks after that day. The three methods below should all land on roughly the same due date:</p>
+  <div class="formula">
+    From LMP: due date = LMP + 280 days (40 weeks)<br>
+    From conception: due date = conception date + 266 days (38 weeks)<br>
+    From day-5 IVF transfer: due date = transfer date + 261 days
+  </div>
+  <p>The IVF figure works because a day-5 embryo is already 5 days old at transfer, and conception-equivalent dating counts 14 days from LMP to ovulation: 280 − 14 − 5 = 261 days. This is the standard formula used by the American College of Obstetricians and Gynecologists (ACOG).</p>
+
+  <h2>Worked example</h2>
+  <p>Suppose the first day of your last period was <strong>1 January 2026</strong>. Add 280 days: January has 30 days left after the 1st, February 28, March 31, April 30, May 31, June 30, July 31, August 31, September 30 — that is 273 days, reaching 1 October 2026 — plus 7 more days gives <strong>Thursday, 8 October 2026</strong>. If instead you know conception happened on 15 January 2026, add 266 days and you get the same date, 8 October 2026.</p>
+
+  <div class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>How accurate is a due date?</h3>
+    <p>It is an estimate. Only about 1 in 20 babies (around 5%) is born on the estimated due date; most arrive within 2 weeks either side, between weeks 38 and 42. An early ultrasound is usually more accurate than dates alone.</p>
+    <h3>Why 280 days if pregnancy is 9 months?</h3>
+    <p>280 days is 40 weeks, counted from the last period — about 2 weeks before conception. From conception itself, pregnancy lasts about 266 days (38 weeks). Both describe the same pregnancy.</p>
+    <h3>What if my periods are irregular?</h3>
+    <p>The LMP method assumes a regular 28-day cycle with ovulation on day 14. If your cycles are irregular or much longer or shorter, the estimate is less reliable — an ultrasound dating scan is the better guide.</p>
+    <h3>What if I had IVF?</h3>
+    <p>Use the transfer date. For a day-5 (blastocyst) transfer, add 261 days. For a day-3 transfer, add 263 days — this calculator uses the day-5 figure, the most common transfer stage.</p>
+    <h3>Does the due date change my trimester?</h3>
+    <p>Trimesters are counted from the last period: the 1st trimester is weeks 0–13, the 2nd is weeks 14–27, and the 3rd is week 28 until birth.</p>
+  </div>
+</main>
+<footer>
+  <p><a href="index.html">← Back to all Pregnancy &amp; Family Tools</a></p>
+  <p>Estimates only — not a contraceptive method and not medical advice. See a clinician for personal guidance.</p>
+</footer>
+<script src="tools.js"></script>
+<script>
+(function () {
+  var T = window.PregTools;
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var method = document.getElementById('method').value;
+    var d = T.parseDate(document.getElementById('date').value);
+    if (!d) { alert('Please enter a valid date.'); return; }
+    var due, effLmp, note;
+    if (method === 'lmp') {
+      due = T.dueDateFromLMP(d); effLmp = d;
+      note = 'Calculated as LMP + 280 days (Naegele\u2019s rule).';
+    } else if (method === 'conception') {
+      due = T.dueDateFromConception(d); effLmp = T.addDays(d, -14);
+      note = 'Calculated as conception date + 266 days.';
+    } else {
+      due = T.dueDateFromIVF(d); effLmp = T.addDays(d, -19);
+      note = 'Calculated as day-5 transfer date + 261 days.';
+    }
+    document.getElementById('dueDate').textContent = T.formatDate(due);
+    var today = new Date();
+    var todayUtc = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0));
+    var weeks = T.weeksPregnant(effLmp, todayUtc);
+    var weekLine = document.getElementById('weekLine');
+    var trimLine = document.getElementById('trimLine');
+    if (weeks === null) {
+      weekLine.textContent = 'That date is in the future, so there is no current week to show yet.';
+      trimLine.textContent = '';
+    } else if (weeks > 42) {
+      weekLine.textContent = 'By today\u2019s date that pregnancy would be past 42 weeks — check the date entered.';
+      trimLine.textContent = '';
+    } else {
+      var days = T.diffDays(effLmp, todayUtc) % 7;
+      weekLine.textContent = 'Today you would be ' + weeks + ' weeks and ' + days + ' days pregnant.';
+      var tr = T.trimester(weeks);
+      trimLine.textContent = 'Trimester: ' + (tr === 1 ? '1st' : tr === 2 ? '2nd' : '3rd') +
+        ' (1st: weeks 0\u201313, 2nd: weeks 14\u201327, 3rd: week 28 to birth).';
+    }
+    document.getElementById('methodNote').textContent = note;
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
